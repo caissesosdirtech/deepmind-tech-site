@@ -21,19 +21,31 @@ import { CLIENTS } from '../data/site-data';
         <h2 id="clients-title" class="clients__title">{{ t().clients.h2 }}</h2>
       </div>
 
-      <div class="container wall" appReveal="120">
-        @for (c of clients(); track c.name; let i = $index) {
-          <a class="logo" [href]="c.url" target="_blank" rel="noopener" [style.--brand]="c.color" [style.--i]="i"
-             [attr.aria-label]="c.name + ', ' + t().clients.visit + ' ' + c.host" (mousemove)="spot($event)">
-            @if (c.logo && !failed().has(c.name)) {
-              <img [src]="c.logo" [alt]="c.name" loading="lazy" (error)="fail(c.name)">
-            } @else {
-              <span class="logo__mark"><app-icon [name]="c.icon" [size]="24" /></span>
-              <span class="logo__text"><b>{{ c.name }}</b><small>{{ c.sub }}</small></span>
+      <!-- Défilement continu : 2 groupes identiques pour une boucle sans saut.
+           L'espacement est assez large pour qu'un même logo n'apparaisse jamais deux fois à l'écran. -->
+      <div class="container" appReveal="120">
+        <div class="marquee">
+          <div class="track">
+            @for (g of [0, 1]; track g) {
+              <div class="group" [attr.aria-hidden]="g === 1 ? 'true' : null">
+                @for (c of clients(); track c.name; let i = $index) {
+                  <a class="logo" [href]="c.url" target="_blank" rel="noopener" [style.--brand]="c.color"
+                     [attr.tabindex]="g === 1 ? -1 : null"
+                     [attr.aria-label]="g === 0 ? c.name + ', ' + t().clients.visit + ' ' + c.host : null"
+                     (mousemove)="spot($event)">
+                    @if (c.logo && !failed().has(c.name)) {
+                      <img [src]="c.logo" [alt]="g === 0 ? c.name : ''" loading="lazy" (error)="fail(c.name)">
+                    } @else {
+                      <span class="logo__mark"><app-icon [name]="c.icon" [size]="24" /></span>
+                      <span class="logo__text"><b>{{ c.name }}</b><small>{{ c.sub }}</small></span>
+                    }
+                    <span class="logo__visit">{{ c.host }} ↗</span>
+                  </a>
+                }
+              </div>
             }
-            <span class="logo__visit">{{ c.host }} ↗</span>
-          </a>
-        }
+          </div>
+        </div>
       </div>
     </section>
   `,
@@ -42,11 +54,21 @@ import { CLIENTS } from '../data/site-data';
     .clients__head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 40px; }
     .clients__title { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.1; font-weight: 700; text-wrap: balance; }
 
-    .wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding-bottom: 24px; }
+    /* Bande défilante */
+    .marquee {
+      --w: 300px; --gap: 220px; --speed: 26s;
+      position: relative; overflow: hidden; padding: 22px 0 34px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+    .track { display: flex; width: max-content; animation: slide var(--speed) linear infinite; }
+    .marquee:hover .track, .marquee:focus-within .track { animation-play-state: paused; }
+    .group { display: flex; gap: var(--gap); padding-right: var(--gap); }
+    @keyframes slide { to { transform: translateX(-50%); } }
 
     .logo {
       --mx: 50%; --my: 50%;
-      position: relative; height: 120px; padding: 0 22px; justify-content: center;
+      position: relative; flex: none; width: var(--w); height: 120px; padding: 0 22px; justify-content: center;
       display: flex; align-items: center; gap: 14px; border-radius: 18px;
       background: #fff; border: 1.5px solid var(--line); box-shadow: 0 10px 30px -22px rgba(10,26,58,.35);
       transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s, background .35s;
@@ -71,7 +93,8 @@ import { CLIENTS } from '../data/site-data';
       transition: opacity .25s, translate .25s; pointer-events: none; }
     .logo:hover .logo__visit, .logo:focus-visible .logo__visit { opacity: 1; translate: -50% 0; }
 
-    @media (max-width: 600px) { .clients { padding: 64px 0 32px; } .wall { grid-template-columns: 1fr 1fr; gap: 12px; } .logo { height: 100px; padding: 0 12px; } .logo__mark { display: none; } .logo__text b { font-size: 16px; white-space: normal; } }
+    @media (prefers-reduced-motion: reduce) { .track { width: auto; animation: none; } .group { flex-wrap: wrap; justify-content: center; gap: 20px; padding: 0; width: 100%; } .group[aria-hidden] { display: none; } }
+    @media (max-width: 600px) { .clients { padding: 64px 0 32px; } .marquee { --w: 230px; --gap: 150px; --speed: 20s; } .logo { height: 100px; padding: 0 12px; } .logo__mark { display: none; } .logo__text b { font-size: 16px; white-space: normal; } }
   `],
 })
 export class Clients {
