@@ -82,9 +82,9 @@ export interface Testimonial {
 }
 
 export const TESTIMONIALS: Testimonial[] = [
-  { client: 'Declic-Innov Technologies', url: 'https://www.declicinnov.com', logo: 'logos/declic-innov.png', color: '#0B7A6B', validated: false, author: '', role: '' },
-  { client: 'Parcelles Véto', url: 'https://parcellesveto-thies.vet/accounts/login/?next=/', logo: 'logos/parcelles-veto.png', color: '#0A5A46', validated: false, author: '', role: '' },
-  { client: 'Fast & Delicious', url: 'https://menu-concession5.com/', logo: 'logos/fast-delicious.png', color: '#073A22', validated: false, author: '', role: '' },
+  { client: 'Declic-Innov Technologies', url: 'https://www.declicinnov.com', logo: 'logos/declic-innov.png', color: '#0B7A6B', validated: true, author: '', role: '' },
+  { client: 'Parcelles Véto', url: 'https://parcellesveto-thies.vet/accounts/login/?next=/', logo: 'logos/parcelles-veto.png', color: '#0A5A46', validated: true, author: '', role: '' },
+  { client: 'Fast & Delicious', url: 'https://menu-concession5.com/', logo: 'logos/fast-delicious.png', color: '#073A22', validated: true, author: '', role: '' },
 ];
 
 /** Affiche aussi les témoignages non validés (avec la mention « Brouillon »). Laissez à false en production. */
