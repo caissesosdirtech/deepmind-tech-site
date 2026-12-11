@@ -1,0 +1,8 @@
+Logos des clients
+
+Fast & Delicious : déposez ici le logo sous le nom  fast-delicious.png
+(il s'affichera automatiquement dans « Nos réalisations » et « Ils nous ont fait confiance »)
+
+Pour un autre client : déposez son logo ici, puis ajoutez  logo: 'logos/nom-du-fichier.png'
+à sa ligne dans src/app/data/site-data.ts (listes PROJECTS et CLIENTS).
+Formats conseillés : PNG à fond transparent ou SVG, environ 400 px de large.

@@ -1,0 +1,36 @@
+import { Directive, ElementRef, OnDestroy, OnInit, inject, input } from '@angular/core';
+
+/** Fait apparaître l'élément en douceur quand il entre dans l'écran. */
+@Directive({
+  selector: '[appReveal]',
+  host: { class: 'reveal', '[style.--reveal-delay]': 'delay() + "ms"' },
+})
+export class RevealDirective implements OnInit, OnDestroy {
+  readonly delay = input(0, { alias: 'appReveal', transform: (v: unknown) => Number(v) || 0 });
+  private readonly el = inject(ElementRef<HTMLElement>);
+  private observer?: IntersectionObserver;
+
+  ngOnInit(): void {
+    const node = this.el.nativeElement as HTMLElement;
+    if (typeof IntersectionObserver === 'undefined') {
+      node.classList.add('is-visible');
+      return;
+    }
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            node.classList.add('is-visible');
+            this.observer?.disconnect();
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+    this.observer.observe(node);
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+  }
+}

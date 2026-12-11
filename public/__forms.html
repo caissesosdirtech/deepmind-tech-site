@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Formulaires Netlify</title><meta name="robots" content="noindex"></head>
+<body>
+  <!--
+    Modèle statique du formulaire « Prenez rendez-vous ».
+    Netlify lit ce fichier au déploiement pour créer le formulaire « rendez-vous ».
+    Les noms des champs doivent rester identiques à ceux de src/app/shared/quote-form.ts.
+  -->
+  <form name="rendez-vous" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="rendez-vous">
+    <input name="bot-field">
+    <input type="hidden" name="subject">
+    <input type="text" name="name">
+    <input type="email" name="email">
+    <input type="tel" name="phone">
+    <input type="text" name="topic">
+    <textarea name="message"></textarea>
+    <input type="text" name="language">
+  </form>
+</body>
+</html>

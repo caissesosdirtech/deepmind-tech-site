@@ -1,0 +1,9 @@
+Photos de la rubrique « À propos » (collage de 3 images)
+
+Déposez ici 3 photos en JPG, avec exactement ces noms :
+  photo-1.jpg  -> grande photo à gauche (paysage, env. 1200 x 900 px) : développement, écran de code, équipe au travail
+  photo-2.jpg  -> photo verticale à droite (portrait, env. 800 x 1100 px) : smartphone / application mobile
+  photo-3.jpg  -> photo en bas (paysage large, env. 1200 x 700 px) : formation, salle informatique
+
+Tant qu'une photo manque, une illustration s'affiche à sa place.
+Conseil : gardez chaque fichier sous 300 Ko (compressez-les sur squoosh.app ou tinypng.com).

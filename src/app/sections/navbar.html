@@ -1,0 +1,114 @@
+<!-- Barre de contact -->
+<div class="topbar" [class.topbar--hidden]="scrolled()">
+  <div class="container topbar__inner">
+    <span class="tb"><app-icon name="globe" [size]="15" />{{ t().nav.topAgency }} · {{ t().location }}</span>
+    <a class="tb" [href]="'mailto:' + c.email"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>{{ c.email }}</a>
+    <a class="tb" [href]="c.phoneHref"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ c.phone }}</a>
+    <a class="tb tb--wa" [href]="c.whatsapp" target="_blank" rel="noopener"><span class="live"></span>{{ t().nav.topWa }}</a>
+  </div>
+</div>
+
+<header class="nav" [class.nav--float]="scrolled()">
+  <div class="nav__bar">
+    <a href="#accueil" class="nav__brand" [attr.aria-label]="t().nav.home" (click)="closeAll()">
+      <app-logo [height]="scrolled() ? 44 : 54" />
+    </a>
+
+    <!-- Liens (bureau) -->
+    <nav class="nav__links" aria-label="Navigation principale" (mouseleave)="moveInk(active())">
+      <span class="ink" [style]="inkStyle()" aria-hidden="true"></span>
+      @for (l of links(); track l.anchor) {
+        @if (l.anchor === 'services') {
+          <div class="has-mega" (mouseenter)="openMega()" (mouseleave)="closeMega()">
+            <a #navLink [attr.data-anchor]="l.anchor" class="link" [class.active]="active() === l.anchor"
+               [href]="'#' + l.anchor" [attr.aria-expanded]="megaOpen()" aria-haspopup="true"
+               (mouseenter)="moveInk(l.anchor)" (focus)="openMega()" (click)="megaOpen.set(false)">
+              {{ l.label }}
+              <svg class="chev" [class.up]="megaOpen()" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+          </div>
+        } @else {
+          <a #navLink [attr.data-anchor]="l.anchor" class="link" [class.active]="active() === l.anchor"
+             [href]="'#' + l.anchor" (mouseenter)="moveInk(l.anchor)" (focus)="megaOpen.set(false)">{{ l.label }}</a>
+        }
+      }
+    </nav>
+
+    <div class="nav__actions">
+      <div class="lang" role="group" [attr.aria-label]="t().nav.langAria">
+        <button type="button" [class.on]="i18n.lang() === 'fr'" [attr.aria-pressed]="i18n.lang() === 'fr'" (click)="i18n.set('fr')" lang="fr" title="Français">FR</button>
+        <button type="button" [class.on]="i18n.lang() === 'en'" [attr.aria-pressed]="i18n.lang() === 'en'" (click)="i18n.set('en')" lang="en" title="English">EN</button>
+        <span class="lang__pill" [class.right]="i18n.lang() === 'en'" aria-hidden="true"></span>
+      </div>
+      <a class="call" [href]="c.phoneHref" [attr.aria-label]="t().nav.callAria + ' ' + c.phone">
+        <span class="call__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+        <span class="call__txt"><small>{{ t().nav.callUs }}</small>{{ c.phone }}</span>
+      </a>
+      <a class="quote" href="#contact">
+        <span>{{ t().nav.quote }}</span>
+        <span class="quote__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <button class="burger" type="button" [class.is-open]="mobileOpen()" [attr.aria-expanded]="mobileOpen()"
+              aria-controls="mobile-menu" [attr.aria-label]="t().nav.menu" (click)="toggleMobile()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Méga-menu Services -->
+    <div class="mega" [class.is-open]="megaOpen()" (mouseenter)="openMega()" (mouseleave)="closeMega()" role="region" [attr.aria-label]="t().nav.megaAria">
+      <div class="mega__grid">
+        @for (s of services(); track s.n) {
+          <a class="mega__item" href="#services" (click)="megaOpen.set(false)">
+            <span class="mega__icon"><app-icon [name]="s.icon" [size]="22" /></span>
+            <span><b>{{ s.title }}</b><small>{{ s.text }}</small></span>
+          </a>
+        }
+      </div>
+      <div class="mega__side">
+        <p class="mega__k">{{ t().nav.megaK }}</p>
+        <p class="mega__t">{{ t().nav.megaT }}</p>
+        <a class="btn btn--orange" href="#contact" (click)="megaOpen.set(false)">{{ t().nav.megaBtn }}</a>
+        <a class="mega__wa" [href]="c.whatsapp" target="_blank" rel="noopener">{{ t().nav.megaWa }}</a>
+      </div>
+    </div>
+  </div>
+  <span class="progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></span>
+</header>
+
+<!-- Menu mobile -->
+<div id="mobile-menu" class="mobile" [class.is-open]="mobileOpen()" [attr.aria-hidden]="!mobileOpen()">
+  <nav class="mobile__links" aria-label="Navigation mobile">
+    @for (l of links(); track l.anchor; let i = $index) {
+      @if (l.anchor === 'services') {
+        <div class="m-item" [style.--i]="i">
+          <button type="button" class="m-link m-link--btn" [attr.aria-expanded]="mobileServices()" (click)="mobileServices.set(!mobileServices())"
+                  [attr.tabindex]="mobileOpen() ? 0 : -1">
+            <span class="m-num">0{{ i + 1 }}</span>{{ l.label }}
+            <svg class="chev" [class.up]="mobileServices()" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="m-sub" [class.is-open]="mobileServices()">
+            <div>
+              @for (s of services(); track s.n) {
+                <a href="#services" (click)="toggleMobile()" [attr.tabindex]="mobileOpen() && mobileServices() ? 0 : -1">
+                  <app-icon [name]="s.icon" [size]="18" />{{ s.title }}
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      } @else {
+        <a class="m-item m-link" [style.--i]="i" [class.active]="active() === l.anchor" [href]="'#' + l.anchor"
+           (click)="toggleMobile()" [attr.tabindex]="mobileOpen() ? 0 : -1">
+          <span class="m-num">0{{ i + 1 }}</span>{{ l.label }}
+        </a>
+      }
+    }
+  </nav>
+  <div class="mobile__foot m-item" [style.--i]="links().length">
+    <a class="btn btn--orange" href="#contact" (click)="toggleMobile()" [attr.tabindex]="mobileOpen() ? 0 : -1">{{ t().nav.quote }}</a>
+    <div class="mobile__contact">
+      <a [href]="c.phoneHref" [attr.tabindex]="mobileOpen() ? 0 : -1">{{ c.phone }}</a>
+      <a [href]="'mailto:' + c.email" [attr.tabindex]="mobileOpen() ? 0 : -1">{{ c.email }}</a>
+    </div>
+  </div>
+</div>

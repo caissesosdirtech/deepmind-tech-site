@@ -1,0 +1,68 @@
+/* Polices auto-hébergées */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+
+/* ===== Deep Mind Technologie — maquette B ===== */
+:root {
+  --navy: #0A1A3A;
+  --navy-deep: #06112A;
+  --blue: #1E56C8;
+  --blue-soft: #EEF3FB;
+  --orange: #FF7A00;
+  --orange-ink: #B14E00;
+  --orange-soft: #FFF1E3;
+  --ink: #0A1A3A;
+  --muted: #46536E;
+  --line: #E6EAF2;
+  --radius: 16px;
+  --shadow: 0 30px 60px -28px rgba(10, 26, 58, .45);
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; font-family: var(--font-body); color: var(--ink); background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -.015em; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--orange); color: #fff; }
+
+.container { width: min(100% - 4rem, 1200px); margin-inline: auto; }
+@media (max-width: 600px) { .container { width: calc(100% - 2.5rem); } }
+
+.h2 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.05; font-weight: 700; text-wrap: balance; }
+.lead { font-size: 17px; color: var(--muted); }
+.kicker { font-size: 14px; font-weight: 700; color: var(--orange-ink); }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 48px; margin-bottom: 44px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px;
+  border-radius: 12px; border: 0; cursor: pointer; font: 600 16px/1 var(--font-body);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--orange { background: var(--orange); color: #fff; box-shadow: 0 14px 28px -14px rgba(255, 122, 0, .8); }
+.btn--orange:hover { background: #F06E00; }
+.btn--navy { background: var(--navy); color: #fff; }
+.btn--line { border: 1.5px solid #CBD3E3; color: var(--ink); background: #fff; }
+.btn--line:hover { border-color: var(--navy); }
+:focus-visible { outline: 3px solid #7FA6F0; outline-offset: 3px; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Sections avec le réseau animé en arrière-plan (app-net-bg) */
+.has-net { position: relative; isolation: isolate; }
+.has-net > :not(app-net-bg) { position: relative; z-index: 1; }
