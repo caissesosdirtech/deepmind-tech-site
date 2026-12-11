@@ -189,6 +189,8 @@ export const FR = {
       "ctaQuote": "Session pour mon entreprise",
       "othersTitle": "Nos autres formations",
       "othersAria": "Formations",
+      "modulesCount": "Programme en 6 modules",
+      "modulesAria": "Ouvrir les modules de",
       "formatV": "En groupe ou en individuel, en entreprise ou à titre personnel"
     },
     "items": [

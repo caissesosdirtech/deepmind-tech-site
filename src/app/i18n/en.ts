@@ -190,6 +190,8 @@ export const EN: Dict = {
       "ctaQuote": "Session for my company",
       "othersTitle": "Our other courses",
       "othersAria": "Courses",
+      "modulesCount": "6-module programme",
+      "modulesAria": "Open the modules of",
       "formatV": "Group or one-to-one, for companies or individuals"
     },
     "items": [

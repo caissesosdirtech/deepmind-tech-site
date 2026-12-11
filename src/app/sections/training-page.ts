@@ -22,13 +22,28 @@ import { COURSES, CONTACT, FORMATION_ICONS } from '../data/site-data';
           <div class="container bar__in">
             <a href="#formations" (click)="close(); $event.preventDefault()"><app-logo [height]="46" /></a>
             <nav class="tabs" [attr.aria-label]="u().othersAria">
-              @for (c of tabs(); track c.slug) {
-                <a [href]="'#' + c.slug" [class.on]="c.active" [attr.aria-current]="c.active ? 'page' : null">{{ c.title }}</a>
+              @for (c of tabs(); track c.slug; let i = $index) {
+                <div class="tab" [class.on]="c.active" [class.open]="openTab() === i" (mouseleave)="openTab.set(-1)">
+                  <a class="tab__link" [href]="'#' + c.slug" [attr.aria-current]="c.active ? 'page' : null" (click)="go($event, '#' + c.slug)">
+                    <app-icon [name]="c.icon" [size]="18" />{{ c.title }}
+                  </a>
+                  <button type="button" class="tab__caret" [attr.aria-expanded]="openTab() === i" [attr.aria-label]="u().modulesAria + ' ' + c.title" (click)="openTab.set(openTab() === i ? -1 : i)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                  </button>
+                  <div class="menu">
+                    <p class="menu__h">{{ u().modulesCount }}</p>
+                    @for (m of c.modules; track $index; let j = $index) {
+                      <a class="menu__item" [href]="'#' + c.slug + '--m' + (j + 1)" (click)="go($event, '#' + c.slug + '--m' + (j + 1))">
+                        <span class="menu__n">{{ j + 1 }}</span>{{ m }}
+                      </a>
+                    }
+                  </div>
+                </div>
               }
             </nav>
-            <button type="button" class="back" (click)="close()">
+            <button type="button" class="back" [attr.aria-label]="u().back" [attr.title]="u().back" (click)="close()">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-              {{ u().back }}
+              <span class="back__t">{{ u().back }}</span>
             </button>
           </div>
         </header>
@@ -73,7 +88,7 @@ import { COURSES, CONTACT, FORMATION_ICONS } from '../data/site-data';
             <h2>{{ u().programTitle }}</h2>
             <ol class="modules">
               @for (m of d().modules; track $index; let i = $index) {
-                <li class="mod">
+                <li class="mod" [id]="'tp-mod-' + (i + 1)" [class.flash]="flash() === i + 1">
                   <span class="mod__n">{{ i + 1 }}</span>
                   <div>
                     <h3>{{ m.title }}</h3>
@@ -179,11 +194,40 @@ import { COURSES, CONTACT, FORMATION_ICONS } from '../data/site-data';
     .cta__btns { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn--ghost { border: 1.5px solid rgba(255,255,255,.35); color: #fff; }
     .btn--ghost:hover { background: rgba(255,255,255,.1); }
-    .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #F1F4FA; }
-    .tabs a { padding: 9px 14px; border-radius: 10px; font: 600 14px var(--font-body); color: #4A5570; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
-    .tabs a:hover { color: var(--navy); background: #fff; }
-    .tabs a.on { background: var(--navy); color: #fff; }
-    @media (max-width: 1080px) { .tabs { display: none; } }
+    .tabs { display: flex; gap: 8px; }
+    .tab { position: relative; display: flex; align-items: stretch; border-radius: 14px; border: 1.5px solid #D5DCE8; background: #fff; box-shadow: 0 2px 6px -3px rgba(10,26,58,.15); transition: border-color .2s, box-shadow .2s, background .2s; }
+    .tab:hover, .tab.open, .tab:focus-within { border-color: var(--orange); box-shadow: 0 10px 24px -14px rgba(255,122,0,.6); }
+    .tab__link { display: inline-flex; align-items: center; gap: 8px; padding: 11px 6px 11px 14px; font: 700 15px var(--font-body); color: var(--navy); text-decoration: none; white-space: nowrap; }
+    .tab__link app-icon { color: var(--orange); }
+    .tab__caret { display: grid; place-items: center; width: 30px; padding: 0 8px 0 2px; border: 0; background: none; color: #6B7591; cursor: pointer; border-radius: 0 12px 12px 0; }
+    .tab__caret svg { transition: transform .2s; }
+    .tab.open .tab__caret svg, .tab:hover .tab__caret svg { transform: rotate(180deg); }
+    .tab.on { background: var(--navy); border-color: var(--navy); box-shadow: 0 10px 24px -12px rgba(10,26,58,.55); }
+    .tab.on .tab__link, .tab.on .tab__caret { color: #fff; }
+    .tab.on::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -1.5px; height: 3px; border-radius: 3px; background: var(--orange); }
+    .menu { position: absolute; top: calc(100% + 10px); left: 0; z-index: 5; min-width: 320px; padding: 10px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -20px rgba(10,26,58,.4); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility .18s; }
+    .menu::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+    .tab.open .menu, .tab:hover .menu, .tab:focus-within .menu { opacity: 1; visibility: visible; transform: none; }
+    .menu__h { margin: 4px 10px 8px; font: 700 12px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--orange); }
+    .menu__item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; font: 600 14.5px var(--font-body); color: var(--navy); text-decoration: none; }
+    .menu__item:hover, .menu__item:focus-visible { background: #F1F4FA; }
+    .menu__n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--navy); color: #fff; font-size: 13px; }
+    .menu__item:hover .menu__n { background: var(--orange); }
+    .mod { scroll-margin-top: 110px; transition: box-shadow .4s, background .4s; }
+    .mod.flash { box-shadow: 0 0 0 3px var(--orange); background: #FFF6EE; }
+    .back { white-space: nowrap; flex: none; }
+    @media (max-width: 1360px) { .back__t { display: none; } .back { padding: 0 13px; } }
+    @media (max-width: 1240px) { .tab__link { font-size: 14px; padding-left: 11px; } .tab__link app-icon { display: none; } }
+    @media (max-width: 1080px) { .back__t { display: inline; } .back { padding: 0 16px; } }
+    @media (max-width: 1080px) {
+      .bar__in { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+      .tabs { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { flex: none; }
+      .tab__link { padding-right: 14px; }
+      .tab__caret, .menu { display: none; }
+      .mod { scroll-margin-top: 170px; }
+    }
     .others h2 { margin: 0 0 18px; }
     .others__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .other { display: flex; align-items: flex-start; gap: 14px; padding: 22px; border-radius: 18px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); text-decoration: none; transition: transform .25s, box-shadow .25s, border-color .25s; }
@@ -210,7 +254,11 @@ export class TrainingPage {
   readonly duration = computed(() => COURSES[Math.max(0, this.idx())].duration[this.i18n.lang()]);
   readonly price = computed(() => COURSES[Math.max(0, this.idx())].price[this.i18n.lang()]);
   /** Les 4 formations pour les onglets de la barre. */
-  readonly tabs = computed(() => this.i18n.t().training.items.map((it, i) => ({ slug: COURSES[i].slug, title: it.title, active: i === this.idx() })));
+  readonly tabs = computed(() => this.i18n.t().training.items.map((it, i) => ({ slug: COURSES[i].slug, title: it.title, icon: FORMATION_ICONS[i], modules: it.modules.map((m) => m.title), active: i === this.idx() })));
+  /** Onglet dont le sous-menu des modules est ouvert (-1 = aucun). */
+  readonly openTab = signal(-1);
+  /** Module mis en évidence après un clic dans le sous-menu. */
+  readonly flash = signal(0);
   /** Les 3 autres formations, proposées en bas de page. */
   readonly others = computed(() => this.i18n.t().training.items
     .map((it, i) => ({ slug: COURSES[i].slug, title: it.title, subtitle: it.subtitle, level: it.levelV, icon: FORMATION_ICONS[i], i }))
@@ -220,12 +268,40 @@ export class TrainingPage {
 
   constructor() { afterNextRender(() => this.sync()); }
 
+  /** Adresses : #formation-web (page) ou #formation-web--m3 (page + module 3). */
   sync(): void {
-    const i = COURSES.findIndex((c) => '#' + c.slug === location.hash);
+    const m = location.hash.match(/^#(.+?)(?:--m(\d+))?$/);
+    const i = m ? COURSES.findIndex((c) => c.slug === m[1]) : -1;
+    const mod = m && m[2] ? +m[2] : 0;
     if (i >= 0 && this.idx() < 0) this.returnY = window.scrollY;
+    const changed = i !== this.idx();
     this.idx.set(i);
+    this.openTab.set(-1);
     document.body.style.overflow = i >= 0 ? 'hidden' : '';
-    if (i >= 0) setTimeout(() => document.querySelector('.tp')?.scrollTo(0, 0));
+    if (i < 0) return;
+    setTimeout(() => {
+      const tp = document.querySelector('.tp');
+      // Mobile : l'onglet actif est ramené dans la zone visible de la barre défilante
+      const nav = document.querySelector<HTMLElement>('.tabs'), on = document.querySelector<HTMLElement>('.tab.on');
+      if (nav && on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+      const el = mod ? document.getElementById('tp-mod-' + mod) : null;
+      if (el) {
+        if (changed) tp?.scrollTo(0, 0);
+        el.scrollIntoView({ behavior: changed ? 'auto' : 'smooth', block: 'start' });
+        this.flash.set(0);
+        setTimeout(() => this.flash.set(mod), 30);
+        setTimeout(() => this.flash.set(0), 1900);
+      } else {
+        tp?.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
+      }
+    });
+  }
+
+  /** Lien d'onglet ou de module : si l'adresse ne change pas, on relance quand même le défilement. */
+  go(e: Event, hash: string): void {
+    this.openTab.set(-1);
+    (document.activeElement as HTMLElement | null)?.blur();
+    if (location.hash === hash) { e.preventDefault(); this.sync(); }
   }
 
   close(): void {
