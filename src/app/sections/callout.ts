@@ -30,7 +30,7 @@ import { LangService } from '../i18n/lang.service';
       <div class="container stats__grid">
         @for (s of stats; track $index; let i = $index) {
           <div class="stat">
-            <span class="stat__v">{{ counters()[i] }}<em>{{ s.suffix }}</em></span>
+            <span class="stat__v">@if (s.prefix) { <em>{{ s.prefix }}</em> }{{ counters()[i] }}<em>{{ s.suffix }}</em></span>
             <span class="stat__l">{{ t().stats[i] }}</span>
           </div>
         }

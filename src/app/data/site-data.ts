@@ -13,8 +13,8 @@ export const CONTACT = {
 export const NAV_ANCHORS = ['accueil', 'apropos', 'services', 'formations', 'realisations', 'contact'];
 
 /** Chiffres clés : valeurs réelles uniquement (libellés dans i18n : stats). */
-export const STATS = [
-  { value: 3, suffix: '' },
+export const STATS: { value: number; suffix: string; prefix?: string }[] = [
+  { value: 10, suffix: '', prefix: '+' },
   { value: 7, suffix: '' },
   { value: 4, suffix: '' },
 ];
