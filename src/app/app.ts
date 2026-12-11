@@ -8,6 +8,7 @@ import { Work } from './sections/work';
 import { Clients } from './sections/clients';
 import { Footer } from './sections/footer';
 import { Testimonials } from './sections/testimonials';
+import { Projects } from './sections/projects';
 import { Faq } from './sections/faq';
 import { Legal } from './sections/legal';
 import { BackToTop } from './shared/back-to-top';
@@ -15,7 +16,7 @@ import { WhatsappFloat } from './shared/whatsapp-float';
 
 @Component({
   selector: 'app-root',
-  imports: [Navbar, Hero, About, Services, Callout, Work, Testimonials, Clients, Faq, Footer, Legal, BackToTop, WhatsappFloat],
+  imports: [Navbar, Hero, About, Services, Callout, Work, Projects, Testimonials, Clients, Faq, Footer, Legal, BackToTop, WhatsappFloat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-navbar />
@@ -25,6 +26,7 @@ import { WhatsappFloat } from './shared/whatsapp-float';
       <app-services />
       <app-callout />
       <app-work />
+      <app-projects />
       <app-testimonials />
       <app-clients />
       <app-faq />
