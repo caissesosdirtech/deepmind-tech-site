@@ -26,7 +26,10 @@ import { CONTACT, FORMATION_ICONS, TRAINING_SESSIONS } from '../data/site-data';
             <span class="module__icon"><app-icon [name]="f.icon" [size]="26" /></span>
             <div>
               <h3>{{ f.title }}</h3><p>{{ f.text }}</p>
-              <a class="enroll" [href]="waLink(t().formations.waEnroll + ' « ' + f.title + ' ».')" target="_blank" rel="noopener">{{ t().formations.enroll }} →</a>
+              <div class="links">
+                @if (i === 0) { <a class="enroll prog" href="#formation-tic">{{ t().trainingTic.seeProgram }}</a> }
+                <a class="enroll" [href]="waLink(t().formations.waEnroll + ' « ' + f.title + ' ».')" target="_blank" rel="noopener">{{ t().formations.enroll }} →</a>
+              </div>
             </div>
           </div>
         }
@@ -67,6 +70,8 @@ import { CONTACT, FORMATION_ICONS, TRAINING_SESSIONS } from '../data/site-data';
     .module__icon { flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; background: var(--orange-soft); color: var(--orange-ink); }
     .module h3 { font-size: 18px; }
     .module p { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .prog { color: var(--blue) !important; }
     .enroll { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--orange-ink); transition: transform .2s; }
     .enroll:hover { transform: translateX(3px); text-decoration: underline; }
     .sessions { flex-basis: 100%; padding: 26px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -36px rgba(10,26,58,.5); }

@@ -37,6 +37,15 @@ export const FORMATION_ICONS: IconName[] = ['globe', 'wrench', 'doc', 'code'];
  * Dates au format AAAA-MM-JJ. Les sessions passées disparaissent automatiquement.
  * Liste vide = le site affiche « Dates communiquées sur demande ».
  */
+/**
+ * Informations pratiques de la formation « Initiation aux TIC » (page programme, adresse #formation-tic).
+ * Laissez vide ('') pour masquer la ligne. Exemple : duration: { fr: '20 heures (5 jours)', en: '20 hours (5 days)' }
+ */
+export const TIC_COURSE_INFO = {
+  duration: { fr: '', en: '' },
+  price: { fr: '', en: '' },
+};
+
 export interface TrainingSession { module: number; start: string; end?: string; place: { fr: string; en: string }; seats?: number; }
 export const TRAINING_SESSIONS: TrainingSession[] = [];
 
