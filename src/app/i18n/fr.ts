@@ -187,6 +187,8 @@ export const FR = {
       "ctaS": "Inscrivez-vous ou demandez une session pour votre équipe : nous vous communiquons les prochaines dates.",
       "ctaWa": "S’inscrire via WhatsApp",
       "ctaQuote": "Session pour mon entreprise",
+      "othersTitle": "Nos autres formations",
+      "othersAria": "Formations",
       "formatV": "En groupe ou en individuel, en entreprise ou à titre personnel"
     },
     "items": [

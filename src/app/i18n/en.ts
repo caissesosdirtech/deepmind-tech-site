@@ -188,6 +188,8 @@ export const EN: Dict = {
       "ctaS": "Sign up or request a session for your team: we’ll share the upcoming dates with you.",
       "ctaWa": "Sign up on WhatsApp",
       "ctaQuote": "Session for my company",
+      "othersTitle": "Our other courses",
+      "othersAria": "Courses",
       "formatV": "Group or one-to-one, for companies or individuals"
     },
     "items": [

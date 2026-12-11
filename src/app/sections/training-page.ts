@@ -21,6 +21,11 @@ import { COURSES, CONTACT, FORMATION_ICONS } from '../data/site-data';
         <header class="bar">
           <div class="container bar__in">
             <a href="#formations" (click)="close(); $event.preventDefault()"><app-logo [height]="46" /></a>
+            <nav class="tabs" [attr.aria-label]="u().othersAria">
+              @for (c of tabs(); track c.slug) {
+                <a [href]="'#' + c.slug" [class.on]="c.active" [attr.aria-current]="c.active ? 'page' : null">{{ c.title }}</a>
+              }
+            </nav>
             <button type="button" class="back" (click)="close()">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
               {{ u().back }}
@@ -90,6 +95,24 @@ import { COURSES, CONTACT, FORMATION_ICONS } from '../data/site-data';
             </div>
           </section>
 
+          <!-- Autres formations -->
+          <section class="others" [attr.aria-label]="u().othersTitle">
+            <h2>{{ u().othersTitle }}</h2>
+            <div class="others__grid">
+              @for (o of others(); track o.slug) {
+                <a class="other" [href]="'#' + o.slug">
+                  <span class="other__ic"><app-icon [name]="o.icon" [size]="22" /></span>
+                  <span class="other__txt">
+                    <b>{{ o.title }}</b>
+                    <small>{{ o.subtitle }}</small>
+                    <em>{{ o.level }}</em>
+                  </span>
+                  <span class="other__go" aria-hidden="true">→</span>
+                </a>
+              }
+            </div>
+          </section>
+
           <!-- Appel à l'action -->
           <section class="cta">
             <div>
@@ -156,6 +179,24 @@ import { COURSES, CONTACT, FORMATION_ICONS } from '../data/site-data';
     .cta__btns { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn--ghost { border: 1.5px solid rgba(255,255,255,.35); color: #fff; }
     .btn--ghost:hover { background: rgba(255,255,255,.1); }
+    .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #F1F4FA; }
+    .tabs a { padding: 9px 14px; border-radius: 10px; font: 600 14px var(--font-body); color: #4A5570; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+    .tabs a:hover { color: var(--navy); background: #fff; }
+    .tabs a.on { background: var(--navy); color: #fff; }
+    @media (max-width: 1080px) { .tabs { display: none; } }
+    .others h2 { margin: 0 0 18px; }
+    .others__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .other { display: flex; align-items: flex-start; gap: 14px; padding: 22px; border-radius: 18px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); text-decoration: none; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .other:hover { transform: translateY(-4px); border-color: var(--orange); box-shadow: 0 16px 34px -18px rgba(10,26,58,.35); }
+    .other__ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--navy); color: #fff; }
+    .other:hover .other__ic { background: var(--orange); }
+    .other__txt { display: grid; gap: 6px; flex: 1; }
+    .other__txt b { font: 700 17px var(--font-display); }
+    .other__txt small { font-size: 14px; line-height: 1.5; color: #4A5570; }
+    .other__txt em { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--orange); }
+    .other__go { font-size: 20px; color: var(--orange); transition: transform .25s; }
+    .other:hover .other__go { transform: translateX(4px); }
+    @media (max-width: 900px) { .others__grid { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .hero__in { padding: 44px 0 40px; } .block { padding: 22px; } .cta { padding: 26px 22px; } .body { padding-top: 40px; gap: 40px; } }
   `],
 })
@@ -168,6 +209,12 @@ export class TrainingPage {
   readonly icon = computed(() => FORMATION_ICONS[Math.max(0, this.idx())]);
   readonly duration = computed(() => COURSES[Math.max(0, this.idx())].duration[this.i18n.lang()]);
   readonly price = computed(() => COURSES[Math.max(0, this.idx())].price[this.i18n.lang()]);
+  /** Les 4 formations pour les onglets de la barre. */
+  readonly tabs = computed(() => this.i18n.t().training.items.map((it, i) => ({ slug: COURSES[i].slug, title: it.title, active: i === this.idx() })));
+  /** Les 3 autres formations, proposées en bas de page. */
+  readonly others = computed(() => this.i18n.t().training.items
+    .map((it, i) => ({ slug: COURSES[i].slug, title: it.title, subtitle: it.subtitle, level: it.levelV, icon: FORMATION_ICONS[i], i }))
+    .filter((o) => o.i !== this.idx()));
   readonly wa = computed(() => `${CONTACT.whatsapp}?text=${encodeURIComponent(this.d().waMsg)}`);
   private returnY = 0;
 
