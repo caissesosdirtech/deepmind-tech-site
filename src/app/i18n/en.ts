@@ -153,46 +153,365 @@ export const EN: Dict = {
     ],
   },
 
-  trainingTic: {
-    kicker: 'Training programme',
-    title: 'Introduction to IT',
-    subtitle: 'Get started with computers, the internet and everyday digital tools.',
-    seeProgram: 'See the programme',
-    back: 'Back to site',
-    facts: { level: 'Level', levelV: 'Beginner', prereq: 'Prerequisites', prereqV: 'None — able to read and write', format: 'Format', formatV: 'Group or one-to-one, for companies or individuals', duration: 'Duration', price: 'Price' },
-    audienceTitle: 'Who is it for?',
-    audience: ['Complete computer beginners', 'Shop owners and entrepreneurs', 'Administrative staff and employees', 'Students and young job seekers', 'Parents and seniors', 'Anyone who wants to become more independent'],
-    goalsTitle: 'By the end of the course, you will be able to…',
-    goals: [
-      'Use a computer and Windows with confidence',
-      'Organise and easily find your files and folders',
-      'Find reliable information on the internet',
-      'Create and use an email address, with attachments',
-      'Share documents and join a video call',
-      'Adopt good online security habits',
-    ],
-    programTitle: 'The programme in 6 modules',
-    modules: [
-      { title: 'Discovering the computer', points: ['The parts of a computer: tower, screen, keyboard, mouse', 'Switching on, off and restarting properly', 'Connecting and using a printer or a USB drive', 'Hands-on mouse and keyboard exercises'] },
-      { title: 'Windows and file management', points: ['The desktop, Start menu and windows', 'File Explorer: create, rename, move, delete', 'Organising folders and using the Recycle Bin', 'Copying files to and from a USB drive'] },
-      { title: 'The internet and finding information', points: ['The web browser and website addresses', 'Searching effectively with the right keywords', 'Saving favourite sites and downloading files', 'Spotting reliable information and avoiding fake news'] },
-      { title: 'Email', points: ['Creating an email address (Gmail)', 'Writing, replying to and forwarding messages', 'Sending and opening attachments', 'Managing contacts and organising your inbox'] },
-      { title: 'Everyday digital tools', points: ['Connecting your smartphone to your computer', 'Using WhatsApp Web to communicate', 'Sharing documents with Google Drive', 'Joining an online meeting (Google Meet, Zoom)'] },
-      { title: 'Security and good practice', points: ['Creating and remembering strong passwords', 'Recognising scams and fake messages', 'Updates, antivirus and backing up your data', 'Protecting your privacy and personal information'] },
-    ],
-    methodTitle: 'How we teach',
-    methods: [
-      { t: '100% hands-on', s: 'Every topic is practised straight away on a computer, with real-life exercises.' },
-      { t: 'At your own pace', s: 'Small groups or one-to-one lessons: the trainer adapts to each person’s level.' },
-      { t: 'Handouts included', s: 'Summary sheets to keep, so you can repeat the steps after the course.' },
-    ],
-    evalTitle: 'Assessment',
-    evalText: 'Practical exercises throughout the course and a final hands-on scenario to check what you have learned.',
-    ctaT: 'Ready to get started?',
-    ctaS: 'Sign up or request a session for your team: we’ll share the upcoming dates with you.',
-    ctaWa: 'Sign up on WhatsApp',
-    ctaQuote: 'Session for my company',
-    waMsg: 'Hello Deep Mind Technologie, I would like to sign up for the “Introduction to IT” course.',
+  training: {
+    "ui": {
+      "kicker": "Training programme",
+      "seeProgram": "See the programme",
+      "back": "Back to site",
+      "facts": {
+        "level": "Level",
+        "prereq": "Prerequisites",
+        "format": "Format",
+        "duration": "Duration",
+        "price": "Price"
+      },
+      "audienceTitle": "Who is it for?",
+      "goalsTitle": "By the end of the course, you will be able to…",
+      "programTitle": "The programme in 6 modules",
+      "methodTitle": "How we teach",
+      "methods": [
+        {
+          "t": "100% hands-on",
+          "s": "Every topic is practised straight away on a computer, with real-life exercises."
+        },
+        {
+          "t": "At your own pace",
+          "s": "Small groups or one-to-one lessons: the trainer adapts to each person’s level."
+        },
+        {
+          "t": "Handouts included",
+          "s": "Summary sheets to keep, so you can repeat the steps after the course."
+        }
+      ],
+      "evalTitle": "Assessment",
+      "ctaT": "Ready to get started?",
+      "ctaS": "Sign up or request a session for your team: we’ll share the upcoming dates with you.",
+      "ctaWa": "Sign up on WhatsApp",
+      "ctaQuote": "Session for my company",
+      "formatV": "Group or one-to-one, for companies or individuals"
+    },
+    "items": [
+      {
+        "title": "Introduction to IT",
+        "subtitle": "Get started with computers, the internet and everyday digital tools.",
+        "levelV": "Beginner",
+        "prereqV": "None — able to read and write",
+        "audience": [
+          "Complete computer beginners",
+          "Shop owners and entrepreneurs",
+          "Administrative staff and employees",
+          "Students and young job seekers",
+          "Parents and seniors",
+          "Anyone who wants to become more independent"
+        ],
+        "goals": [
+          "Use a computer and Windows with confidence",
+          "Organise and easily find your files and folders",
+          "Find reliable information on the internet",
+          "Create and use an email address, with attachments",
+          "Share documents and join a video call",
+          "Adopt good online security habits"
+        ],
+        "modules": [
+          {
+            "title": "Discovering the computer",
+            "points": [
+              "The parts of a computer: tower, screen, keyboard, mouse",
+              "Switching on, off and restarting properly",
+              "Connecting and using a printer or a USB drive",
+              "Hands-on mouse and keyboard exercises"
+            ]
+          },
+          {
+            "title": "Windows and file management",
+            "points": [
+              "The desktop, Start menu and windows",
+              "File Explorer: create, rename, move, delete",
+              "Organising folders and using the Recycle Bin",
+              "Copying files to and from a USB drive"
+            ]
+          },
+          {
+            "title": "The internet and finding information",
+            "points": [
+              "The web browser and website addresses",
+              "Searching effectively with the right keywords",
+              "Saving favourite sites and downloading files",
+              "Spotting reliable information and avoiding fake news"
+            ]
+          },
+          {
+            "title": "Email",
+            "points": [
+              "Creating an email address (Gmail)",
+              "Writing, replying to and forwarding messages",
+              "Sending and opening attachments",
+              "Managing contacts and organising your inbox"
+            ]
+          },
+          {
+            "title": "Everyday digital tools",
+            "points": [
+              "Connecting your smartphone to your computer",
+              "Using WhatsApp Web to communicate",
+              "Sharing documents with Google Drive",
+              "Joining an online meeting (Google Meet, Zoom)"
+            ]
+          },
+          {
+            "title": "Security and good practice",
+            "points": [
+              "Creating and remembering strong passwords",
+              "Recognising scams and fake messages",
+              "Updates, antivirus and backing up your data",
+              "Protecting your privacy and personal information"
+            ]
+          }
+        ],
+        "evalText": "Practical exercises throughout the course and a final hands-on scenario to check what you have learned.",
+        "waMsg": "Hello Deep Mind Technologie, I would like to sign up for the “Introduction to IT” course."
+      },
+      {
+        "title": "Computer maintenance",
+        "subtitle": "Diagnose, maintain and repair computers and small networks.",
+        "levelV": "Beginner to intermediate",
+        "prereqV": "Able to use a computer (or completed Introduction to IT)",
+        "audience": [
+          "Junior technicians",
+          "IT managers in small businesses",
+          "Support and helpdesk staff",
+          "Computer science students",
+          "Cybercafé and office service managers",
+          "Enthusiasts who want to fix their own machines"
+        ],
+        "goals": [
+          "Identify computer components and what they do",
+          "Install and configure Windows, drivers and software",
+          "Diagnose and fix the most common faults",
+          "Maintain and protect a computer against viruses",
+          "Back up and restore data safely",
+          "Set up and troubleshoot a small network and Wi-Fi"
+        ],
+        "modules": [
+          {
+            "title": "Computer architecture",
+            "points": [
+              "Motherboard, processor, RAM, power supply",
+              "Storage: hard drives (HDD) and SSDs",
+              "Peripherals and connectors",
+              "Safely taking apart and reassembling a computer"
+            ]
+          },
+          {
+            "title": "Installing the system",
+            "points": [
+              "Creating a USB installation drive",
+              "Installing Windows and drivers",
+              "Partitioning and formatting a drive",
+              "Installing and configuring essential software"
+            ]
+          },
+          {
+            "title": "Diagnosis and repair",
+            "points": [
+              "Step-by-step diagnostic method",
+              "Boot failures and blue screens",
+              "Slowdowns, overheating and unusual noises",
+              "Using diagnostic tools"
+            ]
+          },
+          {
+            "title": "Maintenance and security",
+            "points": [
+              "Physical and software cleaning of a computer",
+              "Antivirus and malware removal",
+              "Updates and performance tuning",
+              "User accounts and access rights"
+            ]
+          },
+          {
+            "title": "Backup and recovery",
+            "points": [
+              "Backup strategies: external drive and cloud",
+              "System restore points",
+              "Recovering deleted files",
+              "Cloning a drive and migrating to an SSD"
+            ]
+          },
+          {
+            "title": "Networks and the internet",
+            "points": [
+              "Basics: IP address, router, Wi-Fi",
+              "Configuring a router and connection sharing",
+              "Sharing a printer and folders",
+              "Solving connection problems"
+            ]
+          }
+        ],
+        "evalText": "Hands-on work on real computers and fault cases to solve at the end of the course.",
+        "waMsg": "Hello Deep Mind Technologie, I would like to sign up for the “Computer maintenance” course."
+      },
+      {
+        "title": "Office tools",
+        "subtitle": "Master Word, Excel and PowerPoint to work more efficiently.",
+        "levelV": "Beginner to intermediate",
+        "prereqV": "Able to use a computer and a mouse",
+        "audience": [
+          "Secretaries and assistants",
+          "Office employees",
+          "Managers and accountants",
+          "Teachers and trainers",
+          "Students",
+          "Entrepreneurs and shop owners"
+        ],
+        "goals": [
+          "Write and format professional documents",
+          "Create letters, reports and a CV",
+          "Build spreadsheets with formulas",
+          "Analyse data with sorting, filters and charts",
+          "Design clear, attractive presentations",
+          "Print, export to PDF and share your documents"
+        ],
+        "modules": [
+          {
+            "title": "Word processing (Word): the basics",
+            "points": [
+              "Typing, selecting and correcting text",
+              "Formatting characters and paragraphs",
+              "Lists, tabs and alignment",
+              "Saving, printing and exporting to PDF"
+            ]
+          },
+          {
+            "title": "Word: professional documents",
+            "points": [
+              "Letters and templates",
+              "Tables and images in a document",
+              "Headers, footers and page numbers",
+              "Styles and an automatic table of contents"
+            ]
+          },
+          {
+            "title": "Spreadsheets (Excel): the basics",
+            "points": [
+              "Workbooks, sheets and cells",
+              "Entering and formatting data",
+              "Simple formulas: sum, average, percentage",
+              "Page layout and printing a table"
+            ]
+          },
+          {
+            "title": "Excel: calculations and analysis",
+            "points": [
+              "Relative and absolute references",
+              "IF, COUNTIF and VLOOKUP functions",
+              "Sorting, filters and conditional formatting",
+              "Creating clear charts"
+            ]
+          },
+          {
+            "title": "Presentations (PowerPoint)",
+            "points": [
+              "Creating slides and choosing a theme",
+              "Text, images, shapes and tables",
+              "Transitions and animations",
+              "Presenting effectively to an audience"
+            ]
+          },
+          {
+            "title": "Office tools in daily work",
+            "points": [
+              "Organising and naming your documents",
+              "Working online: Google Docs, Sheets and OneDrive",
+              "Sharing and collaborating on the same document",
+              "Time-saving keyboard shortcuts"
+            ]
+          }
+        ],
+        "evalText": "Real-life documents (letter, tracking spreadsheet, presentation) assessed at the end of the course.",
+        "waMsg": "Hello Deep Mind Technologie, I would like to sign up for the “Office tools” course."
+      },
+      {
+        "title": "Web development",
+        "subtitle": "Build and publish your first website with HTML, CSS and JavaScript.",
+        "levelV": "Beginner",
+        "prereqV": "Comfortable with computers and the internet",
+        "audience": [
+          "Students and recent graduates",
+          "People changing careers",
+          "Entrepreneurs who want their own website",
+          "Designers and creatives",
+          "Teachers",
+          "Anyone curious to learn to code"
+        ],
+        "goals": [
+          "Understand how a website works",
+          "Structure pages with HTML",
+          "Style a mobile-friendly website with CSS",
+          "Add interactivity with JavaScript",
+          "Use developer tools (VS Code, Git)",
+          "Publish your website online"
+        ],
+        "modules": [
+          {
+            "title": "Understanding the web",
+            "points": [
+              "Browser, server and domain name",
+              "Installing and using VS Code",
+              "Organising a project’s files",
+              "The browser’s developer tools"
+            ]
+          },
+          {
+            "title": "HTML: structure",
+            "points": [
+              "Tags and page structure",
+              "Headings, text, lists, links and images",
+              "Building forms",
+              "Good practice and accessibility"
+            ]
+          },
+          {
+            "title": "CSS: styling",
+            "points": [
+              "Selectors, colours and fonts",
+              "The box model: margins and spacing",
+              "Layouts with Flexbox and Grid",
+              "Making your site mobile-friendly (responsive)"
+            ]
+          },
+          {
+            "title": "JavaScript: interactivity",
+            "points": [
+              "Variables, conditions, loops and functions",
+              "Changing the page with the DOM",
+              "Reacting to clicks and forms",
+              "Building a small interactive project"
+            ]
+          },
+          {
+            "title": "Developer tools",
+            "points": [
+              "Versioning code with Git and GitHub",
+              "Organising and commenting your code",
+              "Finding help and reading documentation",
+              "Discovering frameworks: Angular, React"
+            ]
+          },
+          {
+            "title": "Final project and going live",
+            "points": [
+              "Designing your own showcase website",
+              "Building the design step by step",
+              "Publishing for free (Netlify, GitHub Pages)",
+              "Search engine basics (SEO)"
+            ]
+          }
+        ],
+        "evalText": "Final project: each participant builds and publishes their own website.",
+        "waMsg": "Hello Deep Mind Technologie, I would like to sign up for the “Web development” course."
+      }
+    ]
   },
 
   testimonials: {

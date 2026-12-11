@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, 
 import { Logo } from '../shared/logo';
 import { Icon } from '../shared/icon';
 import { LangService } from '../i18n/lang.service';
-import { CONTACT, TIC_COURSE_INFO } from '../data/site-data';
+import { COURSES, CONTACT, FORMATION_ICONS } from '../data/site-data';
 
 /**
- * Page « Programme de formation — Initiation aux TIC ».
- * S'ouvre par l'adresse du site suivie de #formation-tic (bouton « Voir le programme »).
- * Textes dans i18n : trainingTic. Durée et tarif dans site-data : TIC_COURSE_INFO.
+ * Pages « Programme de formation » des 4 formations.
+ * S'ouvrent par l'adresse du site suivie de #formation-tic, #formation-maintenance,
+ * #formation-bureautique ou #formation-web (bouton « Voir le programme »).
+ * Textes dans i18n : training (ui + items). Durée, tarif et adresses dans site-data : COURSES.
  */
 @Component({
   selector: 'app-training-page',
@@ -15,14 +16,14 @@ import { CONTACT, TIC_COURSE_INFO } from '../data/site-data';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(window:hashchange)': 'sync()', '(document:keydown.escape)': 'close()' },
   template: `
-    @if (open()) {
+    @if (idx() >= 0) {
       <div class="tp" role="dialog" aria-modal="true" [attr.aria-label]="d().title">
         <header class="bar">
           <div class="container bar__in">
             <a href="#formations" (click)="close(); $event.preventDefault()"><app-logo [height]="46" /></a>
             <button type="button" class="back" (click)="close()">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-              {{ d().back }}
+              {{ u().back }}
             </button>
           </div>
         </header>
@@ -30,18 +31,18 @@ import { CONTACT, TIC_COURSE_INFO } from '../data/site-data';
         <!-- En-tête -->
         <section class="hero">
           <div class="container hero__in">
-            <span class="hero__icon" aria-hidden="true"><app-icon name="globe" [size]="34" /></span>
-            <p class="kicker k">{{ d().kicker }}</p>
+            <span class="hero__icon" aria-hidden="true"><app-icon [name]="icon()" [size]="34" /></span>
+            <p class="kicker k">{{ u().kicker }}</p>
             <h1>{{ d().title }}</h1>
             <p class="sub">{{ d().subtitle }}</p>
             <dl class="facts">
-              <div><dt>{{ d().facts.level }}</dt><dd>{{ d().facts.levelV }}</dd></div>
-              <div><dt>{{ d().facts.prereq }}</dt><dd>{{ d().facts.prereqV }}</dd></div>
-              <div><dt>{{ d().facts.format }}</dt><dd>{{ d().facts.formatV }}</dd></div>
-              @if (duration()) { <div><dt>{{ d().facts.duration }}</dt><dd>{{ duration() }}</dd></div> }
-              @if (price()) { <div><dt>{{ d().facts.price }}</dt><dd>{{ price() }}</dd></div> }
+              <div><dt>{{ u().facts.level }}</dt><dd>{{ d().levelV }}</dd></div>
+              <div><dt>{{ u().facts.prereq }}</dt><dd>{{ d().prereqV }}</dd></div>
+              <div><dt>{{ u().facts.format }}</dt><dd>{{ u().formatV }}</dd></div>
+              @if (duration()) { <div><dt>{{ u().facts.duration }}</dt><dd>{{ duration() }}</dd></div> }
+              @if (price()) { <div><dt>{{ u().facts.price }}</dt><dd>{{ price() }}</dd></div> }
             </dl>
-            <a class="btn btn--orange" [href]="wa()" target="_blank" rel="noopener">{{ d().ctaWa }}</a>
+            <a class="btn btn--orange" [href]="wa()" target="_blank" rel="noopener">{{ u().ctaWa }}</a>
           </div>
         </section>
 
@@ -49,11 +50,11 @@ import { CONTACT, TIC_COURSE_INFO } from '../data/site-data';
           <!-- Pour qui + objectifs -->
           <div class="two">
             <section class="block">
-              <h2>{{ d().audienceTitle }}</h2>
+              <h2>{{ u().audienceTitle }}</h2>
               <ul class="tags">@for (a of d().audience; track a) { <li>{{ a }}</li> }</ul>
             </section>
             <section class="block">
-              <h2>{{ d().goalsTitle }}</h2>
+              <h2>{{ u().goalsTitle }}</h2>
               <ul class="checks">
                 @for (g of d().goals; track g) {
                   <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ g }}</li>
@@ -64,7 +65,7 @@ import { CONTACT, TIC_COURSE_INFO } from '../data/site-data';
 
           <!-- Programme -->
           <section class="program">
-            <h2>{{ d().programTitle }}</h2>
+            <h2>{{ u().programTitle }}</h2>
             <ol class="modules">
               @for (m of d().modules; track $index; let i = $index) {
                 <li class="mod">
@@ -80,24 +81,24 @@ import { CONTACT, TIC_COURSE_INFO } from '../data/site-data';
 
           <!-- Méthode + évaluation -->
           <section class="program">
-            <h2>{{ d().methodTitle }}</h2>
+            <h2>{{ u().methodTitle }}</h2>
             <div class="methods">
-              @for (m of d().methods; track m.t) {
+              @for (m of u().methods; track m.t) {
                 <div class="method"><b>{{ m.t }}</b><p>{{ m.s }}</p></div>
               }
-              <div class="method method--eval"><b>{{ d().evalTitle }}</b><p>{{ d().evalText }}</p></div>
+              <div class="method method--eval"><b>{{ u().evalTitle }}</b><p>{{ d().evalText }}</p></div>
             </div>
           </section>
 
           <!-- Appel à l'action -->
           <section class="cta">
             <div>
-              <p class="cta__t">{{ d().ctaT }}</p>
-              <p class="cta__s">{{ d().ctaS }}</p>
+              <p class="cta__t">{{ u().ctaT }}</p>
+              <p class="cta__s">{{ u().ctaS }}</p>
             </div>
             <div class="cta__btns">
-              <a class="btn btn--orange" [href]="wa()" target="_blank" rel="noopener">{{ d().ctaWa }}</a>
-              <a class="btn btn--ghost" href="#contact" (click)="toContact($event)">{{ d().ctaQuote }}</a>
+              <a class="btn btn--orange" [href]="wa()" target="_blank" rel="noopener">{{ u().ctaWa }}</a>
+              <a class="btn btn--ghost" href="#contact" (click)="toContact($event)">{{ u().ctaQuote }}</a>
             </div>
           </section>
         </div>
@@ -160,27 +161,30 @@ import { CONTACT, TIC_COURSE_INFO } from '../data/site-data';
 })
 export class TrainingPage {
   private readonly i18n = inject(LangService);
-  readonly d = computed(() => this.i18n.t().trainingTic);
-  readonly open = signal(false);
-  readonly duration = computed(() => TIC_COURSE_INFO.duration[this.i18n.lang()]);
-  readonly price = computed(() => TIC_COURSE_INFO.price[this.i18n.lang()]);
+  /** Index de la formation affichée (-1 = aucune page ouverte). */
+  readonly idx = signal(-1);
+  readonly u = computed(() => this.i18n.t().training.ui);
+  readonly d = computed(() => this.i18n.t().training.items[Math.max(0, this.idx())]);
+  readonly icon = computed(() => FORMATION_ICONS[Math.max(0, this.idx())]);
+  readonly duration = computed(() => COURSES[Math.max(0, this.idx())].duration[this.i18n.lang()]);
+  readonly price = computed(() => COURSES[Math.max(0, this.idx())].price[this.i18n.lang()]);
   readonly wa = computed(() => `${CONTACT.whatsapp}?text=${encodeURIComponent(this.d().waMsg)}`);
   private returnY = 0;
 
   constructor() { afterNextRender(() => this.sync()); }
 
   sync(): void {
-    const isOpen = location.hash === '#formation-tic';
-    if (isOpen && !this.open()) this.returnY = window.scrollY;
-    this.open.set(isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    if (isOpen) setTimeout(() => document.querySelector('.tp')?.scrollTo(0, 0));
+    const i = COURSES.findIndex((c) => '#' + c.slug === location.hash);
+    if (i >= 0 && this.idx() < 0) this.returnY = window.scrollY;
+    this.idx.set(i);
+    document.body.style.overflow = i >= 0 ? 'hidden' : '';
+    if (i >= 0) setTimeout(() => document.querySelector('.tp')?.scrollTo(0, 0));
   }
 
   close(): void {
-    if (!this.open()) return;
+    if (this.idx() < 0) return;
     history.replaceState(null, '', location.pathname + location.search);
-    this.open.set(false);
+    this.idx.set(-1);
     document.body.style.overflow = '';
     window.scrollTo({ top: this.returnY, behavior: 'instant' as ScrollBehavior });
   }

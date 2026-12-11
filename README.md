@@ -98,3 +98,11 @@ git commit -m "Description de la modification"
 git push
 ```
 Netlify reconstruit et republie le site automatiquement en 1 à 2 minutes.
+
+## Programmes de formation
+
+Chaque formation a sa page programme, ouverte par le bouton « Voir le programme » :
+`#formation-tic`, `#formation-maintenance`, `#formation-bureautique`, `#formation-web`.
+
+- Textes (FR / EN) : `src/app/i18n/fr.ts` et `en.ts`, bloc `training` (`ui` + `items`, même ordre que les cartes).
+- Durée et tarif : `src/app/data/site-data.ts`, tableau `COURSES`. Une valeur vide `''` masque la ligne.

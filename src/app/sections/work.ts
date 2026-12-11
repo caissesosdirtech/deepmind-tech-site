@@ -3,7 +3,7 @@ import { LangService } from '../i18n/lang.service';
 import { Icon } from '../shared/icon';
 import { RevealDirective } from '../shared/reveal.directive';
 import { NetBg } from '../shared/net-bg';
-import { CONTACT, FORMATION_ICONS, TRAINING_SESSIONS } from '../data/site-data';
+import { CONTACT, COURSES, FORMATION_ICONS, TRAINING_SESSIONS } from '../data/site-data';
 
 /** Formations TIC et calendrier des sessions. */
 @Component({
@@ -27,7 +27,7 @@ import { CONTACT, FORMATION_ICONS, TRAINING_SESSIONS } from '../data/site-data';
             <div>
               <h3>{{ f.title }}</h3><p>{{ f.text }}</p>
               <div class="links">
-                @if (i === 0) { <a class="enroll prog" href="#formation-tic">{{ t().trainingTic.seeProgram }}</a> }
+                <a class="enroll prog" [href]="'#' + courses[i].slug">{{ t().training.ui.seeProgram }}</a>
                 <a class="enroll" [href]="waLink(t().formations.waEnroll + ' « ' + f.title + ' ».')" target="_blank" rel="noopener">{{ t().formations.enroll }} →</a>
               </div>
             </div>
@@ -91,6 +91,7 @@ import { CONTACT, FORMATION_ICONS, TRAINING_SESSIONS } from '../data/site-data';
 })
 export class Work {
   readonly t = inject(LangService).t;
+  readonly courses = COURSES;
   readonly formations = computed(() => FORMATION_ICONS.map((icon, i) => ({ icon, ...this.t().formations.items[i] })));
   private readonly i18n = inject(LangService);
   /** Sessions à venir, triées, avec dates formatées dans la langue du visiteur. */

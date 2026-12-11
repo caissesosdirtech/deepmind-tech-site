@@ -152,46 +152,365 @@ export const FR = {
     ],
   },
 
-  trainingTic: {
-    kicker: 'Programme de formation',
-    title: 'Initiation aux TIC',
-    subtitle: 'Bien démarrer avec l’ordinateur, internet et les outils numériques du quotidien.',
-    seeProgram: 'Voir le programme',
-    back: 'Retour au site',
-    facts: { level: 'Niveau', levelV: 'Débutant', prereq: 'Prérequis', prereqV: 'Aucun — savoir lire et écrire', format: 'Format', formatV: 'En groupe ou en individuel, en entreprise ou à titre personnel', duration: 'Durée', price: 'Tarif' },
-    audienceTitle: 'Pour qui ?',
-    audience: ['Grands débutants en informatique', 'Commerçants et entrepreneurs', 'Agents administratifs et employés', 'Étudiants et jeunes en insertion', 'Parents et seniors', 'Toute personne qui veut gagner en autonomie'],
-    goalsTitle: 'À la fin de la formation, vous saurez…',
-    goals: [
-      'Utiliser un ordinateur et Windows en toute confiance',
-      'Ranger et retrouver facilement vos fichiers et dossiers',
-      'Rechercher une information fiable sur internet',
-      'Créer et utiliser une adresse e-mail, avec pièces jointes',
-      'Partager des documents et participer à une visioconférence',
-      'Adopter les bons réflexes de sécurité en ligne',
-    ],
-    programTitle: 'Le programme en 6 modules',
-    modules: [
-      { title: 'Découvrir l’ordinateur', points: ['Les éléments d’un ordinateur : unité centrale, écran, clavier, souris', 'Allumer, éteindre et redémarrer correctement', 'Brancher et utiliser une imprimante ou une clé USB', 'Exercices de prise en main de la souris et du clavier'] },
-      { title: 'Windows et gestion des fichiers', points: ['Le bureau, le menu Démarrer et les fenêtres', 'L’explorateur de fichiers : créer, renommer, déplacer, supprimer', 'Organiser ses dossiers et utiliser la corbeille', 'Copier des fichiers vers et depuis une clé USB'] },
-      { title: 'Internet et recherche d’informations', points: ['Le navigateur web et les adresses de sites', 'Faire une recherche efficace avec les bons mots-clés', 'Enregistrer ses sites favoris et télécharger un fichier', 'Repérer une information fiable et éviter les fausses nouvelles'] },
-      { title: 'La messagerie électronique', points: ['Créer une adresse e-mail (Gmail)', 'Écrire, répondre et transférer un message', 'Envoyer et ouvrir des pièces jointes', 'Gérer ses contacts et organiser sa boîte de réception'] },
-      { title: 'Les outils numériques du quotidien', points: ['Relier son smartphone à l’ordinateur', 'Utiliser WhatsApp Web pour communiquer', 'Partager des documents avec Google Drive', 'Participer à une réunion en ligne (Google Meet, Zoom)'] },
-      { title: 'Sécurité et bons usages', points: ['Créer et retenir des mots de passe solides', 'Reconnaître les arnaques et les faux messages', 'Mises à jour, antivirus et sauvegarde de ses données', 'Protéger sa vie privée et ses informations personnelles'] },
-    ],
-    methodTitle: 'Notre façon de former',
-    methods: [
-      { t: '100 % pratique', s: 'Chaque notion est appliquée immédiatement sur ordinateur, avec des exercices tirés de la vie réelle.' },
-      { t: 'À votre rythme', s: 'Petits groupes ou cours individuels : le formateur s’adapte au niveau de chacun.' },
-      { t: 'Supports fournis', s: 'Des fiches récapitulatives à garder pour refaire les manipulations après la formation.' },
-    ],
-    evalTitle: 'Évaluation',
-    evalText: 'Exercices pratiques tout au long de la formation et mise en situation finale pour vérifier les acquis.',
-    ctaT: 'Prêt à vous lancer ?',
-    ctaS: 'Inscrivez-vous ou demandez une session pour votre équipe : nous vous communiquons les prochaines dates.',
-    ctaWa: 'S’inscrire via WhatsApp',
-    ctaQuote: 'Session pour mon entreprise',
-    waMsg: 'Bonjour Deep Mind Technologie, je souhaite m’inscrire à la formation « Initiation aux TIC ».',
+  training: {
+    "ui": {
+      "kicker": "Programme de formation",
+      "seeProgram": "Voir le programme",
+      "back": "Retour au site",
+      "facts": {
+        "level": "Niveau",
+        "prereq": "Prérequis",
+        "format": "Format",
+        "duration": "Durée",
+        "price": "Tarif"
+      },
+      "audienceTitle": "Pour qui ?",
+      "goalsTitle": "À la fin de la formation, vous saurez…",
+      "programTitle": "Le programme en 6 modules",
+      "methodTitle": "Notre façon de former",
+      "methods": [
+        {
+          "t": "100 % pratique",
+          "s": "Chaque notion est appliquée immédiatement sur ordinateur, avec des exercices tirés de la vie réelle."
+        },
+        {
+          "t": "À votre rythme",
+          "s": "Petits groupes ou cours individuels : le formateur s’adapte au niveau de chacun."
+        },
+        {
+          "t": "Supports fournis",
+          "s": "Des fiches récapitulatives à garder pour refaire les manipulations après la formation."
+        }
+      ],
+      "evalTitle": "Évaluation",
+      "ctaT": "Prêt à vous lancer ?",
+      "ctaS": "Inscrivez-vous ou demandez une session pour votre équipe : nous vous communiquons les prochaines dates.",
+      "ctaWa": "S’inscrire via WhatsApp",
+      "ctaQuote": "Session pour mon entreprise",
+      "formatV": "En groupe ou en individuel, en entreprise ou à titre personnel"
+    },
+    "items": [
+      {
+        "title": "Initiation aux TIC",
+        "subtitle": "Bien démarrer avec l’ordinateur, internet et les outils numériques du quotidien.",
+        "levelV": "Débutant",
+        "prereqV": "Aucun — savoir lire et écrire",
+        "audience": [
+          "Grands débutants en informatique",
+          "Commerçants et entrepreneurs",
+          "Agents administratifs et employés",
+          "Étudiants et jeunes en insertion",
+          "Parents et seniors",
+          "Toute personne qui veut gagner en autonomie"
+        ],
+        "goals": [
+          "Utiliser un ordinateur et Windows en toute confiance",
+          "Ranger et retrouver facilement vos fichiers et dossiers",
+          "Rechercher une information fiable sur internet",
+          "Créer et utiliser une adresse e-mail, avec pièces jointes",
+          "Partager des documents et participer à une visioconférence",
+          "Adopter les bons réflexes de sécurité en ligne"
+        ],
+        "modules": [
+          {
+            "title": "Découvrir l’ordinateur",
+            "points": [
+              "Les éléments d’un ordinateur : unité centrale, écran, clavier, souris",
+              "Allumer, éteindre et redémarrer correctement",
+              "Brancher et utiliser une imprimante ou une clé USB",
+              "Exercices de prise en main de la souris et du clavier"
+            ]
+          },
+          {
+            "title": "Windows et gestion des fichiers",
+            "points": [
+              "Le bureau, le menu Démarrer et les fenêtres",
+              "L’explorateur de fichiers : créer, renommer, déplacer, supprimer",
+              "Organiser ses dossiers et utiliser la corbeille",
+              "Copier des fichiers vers et depuis une clé USB"
+            ]
+          },
+          {
+            "title": "Internet et recherche d’informations",
+            "points": [
+              "Le navigateur web et les adresses de sites",
+              "Faire une recherche efficace avec les bons mots-clés",
+              "Enregistrer ses sites favoris et télécharger un fichier",
+              "Repérer une information fiable et éviter les fausses nouvelles"
+            ]
+          },
+          {
+            "title": "La messagerie électronique",
+            "points": [
+              "Créer une adresse e-mail (Gmail)",
+              "Écrire, répondre et transférer un message",
+              "Envoyer et ouvrir des pièces jointes",
+              "Gérer ses contacts et organiser sa boîte de réception"
+            ]
+          },
+          {
+            "title": "Les outils numériques du quotidien",
+            "points": [
+              "Relier son smartphone à l’ordinateur",
+              "Utiliser WhatsApp Web pour communiquer",
+              "Partager des documents avec Google Drive",
+              "Participer à une réunion en ligne (Google Meet, Zoom)"
+            ]
+          },
+          {
+            "title": "Sécurité et bons usages",
+            "points": [
+              "Créer et retenir des mots de passe solides",
+              "Reconnaître les arnaques et les faux messages",
+              "Mises à jour, antivirus et sauvegarde de ses données",
+              "Protéger sa vie privée et ses informations personnelles"
+            ]
+          }
+        ],
+        "evalText": "Exercices pratiques tout au long de la formation et mise en situation finale pour vérifier les acquis.",
+        "waMsg": "Bonjour Deep Mind Technologie, je souhaite m’inscrire à la formation « Initiation aux TIC »."
+      },
+      {
+        "title": "Maintenance informatique",
+        "subtitle": "Diagnostiquer, entretenir et dépanner les ordinateurs et les petits réseaux.",
+        "levelV": "Débutant à intermédiaire",
+        "prereqV": "Savoir utiliser un ordinateur (ou avoir suivi l’Initiation aux TIC)",
+        "audience": [
+          "Techniciens débutants",
+          "Responsables informatiques de PME",
+          "Agents de support et d’assistance",
+          "Étudiants en informatique",
+          "Gérants de cybercafé ou de secrétariat",
+          "Passionnés qui veulent réparer leurs machines"
+        ],
+        "goals": [
+          "Identifier les composants d’un ordinateur et leur rôle",
+          "Installer et configurer Windows, les pilotes et les logiciels",
+          "Diagnostiquer et résoudre les pannes les plus courantes",
+          "Entretenir et protéger un poste contre les virus",
+          "Sauvegarder et restaurer des données en toute sécurité",
+          "Installer et dépanner un petit réseau et le Wi-Fi"
+        ],
+        "modules": [
+          {
+            "title": "Architecture de l’ordinateur",
+            "points": [
+              "Carte mère, processeur, mémoire RAM, alimentation",
+              "Stockage : disques durs (HDD) et SSD",
+              "Périphériques et connectique",
+              "Démonter et remonter un ordinateur en sécurité"
+            ]
+          },
+          {
+            "title": "Installation du système",
+            "points": [
+              "Créer une clé USB d’installation",
+              "Installer Windows et les pilotes",
+              "Partitionner et formater un disque",
+              "Installer et configurer les logiciels essentiels"
+            ]
+          },
+          {
+            "title": "Diagnostic et dépannage",
+            "points": [
+              "Méthode de diagnostic pas à pas",
+              "Pannes de démarrage et écrans bleus",
+              "Lenteurs, surchauffe et bruits anormaux",
+              "Utiliser les outils de diagnostic"
+            ]
+          },
+          {
+            "title": "Maintenance et sécurité",
+            "points": [
+              "Nettoyage physique et logiciel d’un poste",
+              "Antivirus et suppression des logiciels malveillants",
+              "Mises à jour et optimisation des performances",
+              "Comptes utilisateurs et droits d’accès"
+            ]
+          },
+          {
+            "title": "Sauvegarde et récupération",
+            "points": [
+              "Stratégies de sauvegarde : disque externe et cloud",
+              "Points de restauration du système",
+              "Récupérer des fichiers supprimés",
+              "Cloner un disque et migrer vers un SSD"
+            ]
+          },
+          {
+            "title": "Réseaux et internet",
+            "points": [
+              "Notions de base : adresse IP, routeur, Wi-Fi",
+              "Configurer une box et un partage de connexion",
+              "Partager une imprimante et des dossiers",
+              "Résoudre les problèmes de connexion"
+            ]
+          }
+        ],
+        "evalText": "Travaux pratiques sur de vrais postes et cas de pannes à résoudre en fin de formation.",
+        "waMsg": "Bonjour Deep Mind Technologie, je souhaite m’inscrire à la formation « Maintenance informatique »."
+      },
+      {
+        "title": "Bureautique",
+        "subtitle": "Maîtriser Word, Excel et PowerPoint pour gagner en efficacité au travail.",
+        "levelV": "Débutant à intermédiaire",
+        "prereqV": "Savoir utiliser un ordinateur et la souris",
+        "audience": [
+          "Secrétaires et assistants",
+          "Employés de bureau",
+          "Gestionnaires et comptables",
+          "Enseignants et formateurs",
+          "Étudiants",
+          "Entrepreneurs et commerçants"
+        ],
+        "goals": [
+          "Rédiger et mettre en forme des documents professionnels",
+          "Créer des courriers, des rapports et un CV",
+          "Construire des tableaux de calcul avec des formules",
+          "Analyser des données avec tris, filtres et graphiques",
+          "Concevoir des présentations claires et attractives",
+          "Imprimer, exporter en PDF et partager vos documents"
+        ],
+        "modules": [
+          {
+            "title": "Traitement de texte (Word) : les bases",
+            "points": [
+              "Saisie, sélection et correction du texte",
+              "Mise en forme des caractères et des paragraphes",
+              "Listes, tabulations et alignements",
+              "Enregistrer, imprimer et exporter en PDF"
+            ]
+          },
+          {
+            "title": "Word : documents professionnels",
+            "points": [
+              "Lettres et courriers types",
+              "Tableaux et images dans un document",
+              "En-têtes, pieds de page et numérotation",
+              "Styles et table des matières automatique"
+            ]
+          },
+          {
+            "title": "Tableur (Excel) : les bases",
+            "points": [
+              "Classeurs, feuilles et cellules",
+              "Saisie et mise en forme des données",
+              "Formules simples : somme, moyenne, pourcentage",
+              "Mise en page et impression d’un tableau"
+            ]
+          },
+          {
+            "title": "Excel : calculs et analyse",
+            "points": [
+              "Références relatives et absolues",
+              "Fonctions SI, NB.SI et RECHERCHEV",
+              "Tris, filtres et mise en forme conditionnelle",
+              "Créer des graphiques parlants"
+            ]
+          },
+          {
+            "title": "Présentation (PowerPoint)",
+            "points": [
+              "Créer des diapositives et choisir un thème",
+              "Textes, images, formes et tableaux",
+              "Transitions et animations",
+              "Présenter efficacement devant un public"
+            ]
+          },
+          {
+            "title": "La bureautique au quotidien",
+            "points": [
+              "Organiser et nommer ses documents",
+              "Travailler en ligne : Google Docs, Sheets et OneDrive",
+              "Partager et collaborer sur un même document",
+              "Raccourcis clavier qui font gagner du temps"
+            ]
+          }
+        ],
+        "evalText": "Réalisation de documents concrets (courrier, tableau de suivi, présentation) évalués en fin de formation.",
+        "waMsg": "Bonjour Deep Mind Technologie, je souhaite m’inscrire à la formation « Bureautique »."
+      },
+      {
+        "title": "Développement web",
+        "subtitle": "Créer et mettre en ligne votre premier site web avec HTML, CSS et JavaScript.",
+        "levelV": "Débutant",
+        "prereqV": "Être à l’aise avec l’ordinateur et internet",
+        "audience": [
+          "Étudiants et jeunes diplômés",
+          "Personnes en reconversion professionnelle",
+          "Entrepreneurs qui veulent leur propre site",
+          "Designers et créatifs",
+          "Enseignants",
+          "Curieux qui veulent apprendre à coder"
+        ],
+        "goals": [
+          "Comprendre comment fonctionne un site web",
+          "Structurer des pages avec HTML",
+          "Mettre en forme un site adapté au mobile avec CSS",
+          "Ajouter de l’interactivité avec JavaScript",
+          "Utiliser les outils du développeur (VS Code, Git)",
+          "Publier votre site sur internet"
+        ],
+        "modules": [
+          {
+            "title": "Comprendre le web",
+            "points": [
+              "Navigateur, serveur et nom de domaine",
+              "Installer et utiliser VS Code",
+              "Organiser les fichiers d’un projet",
+              "Les outils de développement du navigateur"
+            ]
+          },
+          {
+            "title": "HTML : la structure",
+            "points": [
+              "Balises et structure d’une page",
+              "Titres, textes, listes, liens et images",
+              "Créer des formulaires",
+              "Bonnes pratiques et accessibilité"
+            ]
+          },
+          {
+            "title": "CSS : la mise en forme",
+            "points": [
+              "Sélecteurs, couleurs et polices",
+              "Le modèle de boîte : marges et espacements",
+              "Mises en page avec Flexbox et Grid",
+              "Adapter son site au mobile (responsive)"
+            ]
+          },
+          {
+            "title": "JavaScript : l’interactivité",
+            "points": [
+              "Variables, conditions, boucles et fonctions",
+              "Modifier la page avec le DOM",
+              "Réagir aux clics et aux formulaires",
+              "Réaliser un petit projet interactif"
+            ]
+          },
+          {
+            "title": "Les outils du développeur",
+            "points": [
+              "Versionner son code avec Git et GitHub",
+              "Organiser et commenter son code",
+              "Trouver de l’aide et lire la documentation",
+              "Découvrir les frameworks : Angular, React"
+            ]
+          },
+          {
+            "title": "Projet final et mise en ligne",
+            "points": [
+              "Concevoir son propre site vitrine",
+              "Intégrer le design pas à pas",
+              "Mettre en ligne gratuitement (Netlify, GitHub Pages)",
+              "Les bases du référencement sur Google"
+            ]
+          }
+        ],
+        "evalText": "Projet final : chaque participant réalise et met en ligne son propre site web.",
+        "waMsg": "Bonjour Deep Mind Technologie, je souhaite m’inscrire à la formation « Développement web »."
+      }
+    ]
   },
 
   testimonials: {

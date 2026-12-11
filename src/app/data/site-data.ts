@@ -38,13 +38,17 @@ export const FORMATION_ICONS: IconName[] = ['globe', 'wrench', 'doc', 'code'];
  * Liste vide = le site affiche « Dates communiquées sur demande ».
  */
 /**
- * Informations pratiques de la formation « Initiation aux TIC » (page programme, adresse #formation-tic).
- * Laissez vide ('') pour masquer la ligne. Exemple : duration: { fr: '20 heures (5 jours)', en: '20 hours (5 days)' }
+ * Pages « programme » des 4 formations (même ordre que FORMATION_ICONS et i18n training.items).
+ * slug : adresse de la page (ex. deepmindtech.netlify.app/#formation-web).
+ * duration / price : laissez vide ('') pour masquer la ligne.
+ *   Exemple : duration: { fr: '20 heures (5 jours)', en: '20 hours (5 days)' }
  */
-export const TIC_COURSE_INFO = {
-  duration: { fr: '', en: '' },
-  price: { fr: '', en: '' },
-};
+export const COURSES = [
+  { slug: 'formation-tic', duration: { fr: '', en: '' }, price: { fr: '', en: '' } },
+  { slug: 'formation-maintenance', duration: { fr: '', en: '' }, price: { fr: '', en: '' } },
+  { slug: 'formation-bureautique', duration: { fr: '', en: '' }, price: { fr: '', en: '' } },
+  { slug: 'formation-web', duration: { fr: '', en: '' }, price: { fr: '', en: '' } },
+];
 
 export interface TrainingSession { module: number; start: string; end?: string; place: { fr: string; en: string }; seats?: number; }
 export const TRAINING_SESSIONS: TrainingSession[] = [];
