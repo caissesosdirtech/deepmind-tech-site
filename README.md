@@ -68,15 +68,33 @@ le même message par WhatsApp ou par e-mail. C'est normal.
 ## Aperçu de partage (WhatsApp, Facebook, LinkedIn)
 
 L'image `public/og-image.png` (1200 × 630) s'affiche quand on partage le lien du site.
-Quand l'adresse définitive est connue, mettez l'adresse complète dans `src/index.html`
-(balises `og:image` et `twitter:image`), ex. `https://deepmindtechnologie.netlify.app/og-image.png`.
+Adresse du site : https://deepmindtech.netlify.app (balises `og:url`, `og:image`, `twitter:image`
+et `canonical` dans `src/index.html`, plus `public/sitemap.xml` et `public/robots.txt`).
+Si vous changez d'adresse ou branchez un nom de domaine, remplacez-la dans ces 3 fichiers.
 
-## Mettre en ligne (nouveau site Netlify)
+## Mise en ligne automatique (GitHub + Netlify)
 
-1. `npm run build` : le site final est créé dans `dist/deepmind-tech/browser`.
-2. Sur Netlify : **Add new site → Deploy manually**, puis glissez-déposez le dossier `browser`.
-3. Renommez le site (Site configuration → Change site name), par ex. `deepmindtechnologie`.
-4. Pour chaque mise à jour : `npm run build`, puis glissez le dossier `browser` dans l'onglet **Deploys** de CE site.
+Le fichier `netlify.toml` contient déjà les réglages : commande `npm run build`,
+dossier publié `dist/deepmind-tech/browser`, Node 22.
 
-Une fois l'adresse définitive connue, ajoutez dans `src/index.html` :
-`<meta property="og:url" content="https://VOTRE-ADRESSE/">`
+Première fois :
+1. Créez un dépôt **vide** sur github.com (ex. `deepmind-tech-site`).
+2. Dans le dossier du projet :
+   ```
+   git init
+   git add .
+   git commit -m "Site vitrine Deep Mind Technologie"
+   git branch -M main
+   git remote add origin https://github.com/VOTRE-COMPTE/deepmind-tech-site.git
+   git push -u origin main
+   ```
+3. Sur Netlify : **Add new site → Import an existing project → GitHub** → choisissez le dépôt → **Deploy**.
+4. Renommez le site, activez **Forms → Enable form detection**, ajoutez la notification e-mail.
+
+Ensuite, pour chaque modification :
+```
+git add .
+git commit -m "Description de la modification"
+git push
+```
+Netlify reconstruit et republie le site automatiquement en 1 à 2 minutes.
